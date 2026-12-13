@@ -1,4 +1,3 @@
-
 name: Build NINETY APK
 
 on:
@@ -33,6 +32,36 @@ jobs:
 
       - name: Generate Android Platform
         run: flutter create --platforms=android --project-name ninety .
+
+      - name: Enable Core Library Desugaring
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          gradle_file = Path("android/app/build.gradle.kts")
+          text = gradle_file.read_text()
+
+          marker = "compileOptions {"
+          if marker not in text:
+              raise SystemExit("Could not find compileOptions block in android/app/build.gradle.kts")
+
+          text = text.replace(
+              marker,
+              marker + "\n        isCoreLibraryDesugaringEnabled = true",
+              1,
+          )
+
+          if "coreLibraryDesugaring(" not in text:
+              text += '''
+          
+          dependencies {
+              coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+          }
+          '''
+
+          gradle_file.write_text(text)
+          print("Core library desugaring enabled.")
+          PY
 
       - name: Install Dependencies
         run: flutter pub get
