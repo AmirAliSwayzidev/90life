@@ -135,6 +135,7 @@ class NoticeService {
         android: AndroidNotificationDetails('ninety_daily','یادآوری روزانه',
           channelDescription:'یادآوری عادت‌های برنامه ۹۰ روزه', importance: Importance.high, priority: Priority.high)),
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.absoluteTime,
       matchDateTimeComponents: DateTimeComponents.time,
     );
   }
