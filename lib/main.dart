@@ -52,12 +52,15 @@ class AppStore extends ChangeNotifier {
   DateTime startDate = DateTime.now();
   int selectedTab = 0;
   List<Habit> habits = [
-    Habit(id:'walk', title:'۱۰ دقیقه پیاده‌روی', subtitle:'آرام قدم بزن و از نشستن طولانی فاصله بگیر.',
-      category:'جسمی', minutes:10, color:emerald),
-    Habit(id:'learn', title:'۱۰ دقیقه یادگیری', subtitle:'یک بخش کوچک از درس یا برنامه‌نویسی را تمرین کن.',
-      category:'ذهنی', minutes:10, color:purple),
-    Habit(id:'expense', title:'ثبت هزینه‌های امروز', subtitle:'خرج‌های امروز را بدون قضاوت یادداشت کن.',
-      category:'مالی', minutes:3, color:gold),
+    Habit(id:'python', title:'پایتون', subtitle:'مفاهیم پایه و حل تمرین', category:'برنامه‌نویسی', minutes:30, color:emerald),
+    Habit(id:'javascript', title:'JavaScript', subtitle:'زبان، DOM و API', category:'برنامه‌نویسی', minutes:25, color:emerald),
+    Habit(id:'node', title:'Node.js', subtitle:'Backend و Express', category:'برنامه‌نویسی', minutes:20, color:emerald),
+    Habit(id:'run', title:'دویدن یا پیاده‌روی', subtitle:'تدریجی و متناسب با آمادگی', category:'ورزش', minutes:25, color:gold),
+    Habit(id:'strength', title:'تمرین قدرتی', subtitle:'تمرین وزن بدن', category:'ورزش', minutes:20, color:gold),
+    Habit(id:'focus', title:'تمرکز عمیق', subtitle:'مطالعه بدون حواس‌پرتی', category:'ذهن و تمرکز', minutes:20, color:purple),
+    Habit(id:'recall', title:'یادآوری فعال', subtitle:'مرور از حافظه و فاصله‌گذاری', category:'ذهن و تمرکز', minutes:10, color:purple),
+    Habit(id:'speaking', title:'تمرین فن بیان', subtitle:'بلندخوانی و صحبت بداهه', category:'فن بیان', minutes:15, color:Color(0xFF75B9FF)),
+    Habit(id:'review', title:'مرور روزانه', subtitle:'ثبت آموخته‌ها و برنامه فردا', category:'مرور', minutes:10, color:Color(0xFFE89CC8)),
   ];
   List<TaskItem> tasks = [];
   Set<String> completed = {};
